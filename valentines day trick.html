@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day ❤️</title>
+
+<!-- Handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #ff7eb3;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    color: #5a0c2e;
+    text-align: center;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Floating love stickers */
+.sticker {
+    position: absolute;
+    font-size: 2.2em;
+    animation: float 12s linear infinite;
+    opacity: 0.7;
+}
+
+.sticker:nth-child(1) { left: 10%; animation-duration: 10s; }
+.sticker:nth-child(2) { left: 30%; animation-duration: 14s; }
+.sticker:nth-child(3) { left: 55%; animation-duration: 12s; }
+.sticker:nth-child(4) { left: 75%; animation-duration: 16s; }
+.sticker:nth-child(5) { left: 90%; animation-duration: 11s; }
+
+@keyframes float {
+    0% { bottom: -10%; transform: rotate(0deg); }
+    100% { bottom: 110%; transform: rotate(360deg); }
+}
+
+/* Scrollable card container */
+.card-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 15px 60px;
+    position: relative;
+}
+
+/* Main card */
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    max-width: 100%;
+    z-index: 1;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.6em;
+    margin-bottom: 10px;
+    color: #c2185b;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #ff4f81;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1em;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+}
+
+.hidden {
+    display: none;
+}
+
+.love-message {
+    animation: fadeIn 1s ease-in-out;
+}
+
+.heart {
+    font-size: 3em;
+    animation: beat 1s infinite;
+    margin: 20px 0;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Signature */
+.signature {
+    margin-top: 20px;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.4em;
+    color: #c2185b;
+    opacity: 0.85;
+}
+
+/* Heart particles for tap */
+.tap-heart {
+    position: absolute;
+    font-size: 1.2em;
+    animation: tapFloat 1s ease-out forwards;
+}
+
+@keyframes tapFloat {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    body { padding: 15px; }
+    .card { padding: 25px; max-width: 95%; }
+    h1 { font-size: 2.1em; }
+    p { font-size: 1em; }
+    button { width: 100%; font-size: 1em; }
+    .sticker { font-size: 1.8em; }
+    .signature { font-size: 1.2em; }
+}
+</style>
+</head>
+<body>
+
+<div class="card-container">
+
+    <!-- Floating love stickers -->
+    <div class="sticker">💖</div>
+    <div class="sticker">😍</div>
+    <div class="sticker">💘</div>
+    <div class="sticker">🥰</div>
+    <div class="sticker">💌</div>
+
+    <div class="card">
+        <h1>Happy Valentine’s Day ❤️</h1>
+
+        <p>
+            To you, Nicole,<br>
+            thank you for being such a beautiful part of my life.
+        </p>
+
+        <button onclick="showLove(event)">Tap for Love 💕</button>
+
+        <div id="loveMessage" class="hidden love-message">
+            <div class="heart">💖</div>
+            <p>
+                You are appreciated, cherished, and deeply loved.<br><br>
+                You are that special someone who makes my heart skip a beat.
+                I am grateful for every moment we share, and I look forward
+                to creating many more beautiful memories together.<br><br>
+                Happy Valentine’s Day, my love! ❤️
+            </p>
+
+            <!-- Signature -->
+            <div class="signature">— Bennie</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Music -->
+<audio id="valentineMusic" autoplay>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+const music = document.getElementById("valentineMusic");
+
+function showLove(event) {
+    // Reveal love message
+    const loveMsg = document.getElementById("loveMessage");
+    loveMsg.classList.remove("hidden");
+
+    // Generate a few floating tap hearts for fun
+    for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("div");
+        heart.className = "tap-heart";
+        heart.innerText = "💖";
+        document.body.appendChild(heart);
+
+        // Random position near button
+        const rect = event.target.getBoundingClientRect();
+        heart.style.left = rect.left + Math.random() * rect.width + "px";
+        heart.style.top = rect.top + Math.random() * rect.height + "px";
+
+        // Remove after animation
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+// Play music on page load
+window.addEventListener("load", () => {
+    music.play().catch(() => console.log("Autoplay blocked, user interaction required."));
+});
+</script>
+
+</body>
+</html>
